@@ -3,7 +3,7 @@
 # Task:
 # Create a text-based (command line) program that takes any String input and converts it into Morse Code.
 import re
-import datetime
+from datetime import datetime
 
 MORSE_CODE_DICT = {
     'A': '.-', 'B': '-...', 'C': '-.-.', 'D': '-..',
@@ -68,18 +68,18 @@ def main():
                        "\n1. Text to Morse Code"
                        "\n2. Morse Code to Text"
                        "\nEnter choice (1/2): ")
-
+        date_obj = datetime.now()
+        date = date_obj.strftime("%m/%d/%Y %I:%M")
         if choice == '1':
             input_text = input("Enter a Sentence or a Word: ")
             morse = char_to_morse(input_text)
-            stamp = datetime.datetime.now()
             print(f"Converted > Morse: {morse}")
         elif choice == '2':
             input_morse = input("Enter Morse Code (separate letters with spaces): ")
             text = morse_to_char(input_morse)
             text = text.lower().title()
-            print("Text: ", text)
-            print(f"Converted > Text: {text} \U0001f913")  # +Smiley Emoji
+            print(f"Converted > Text: {text}  \U0001f913")  # +Smiley Emoji
+            print(f"{date}")  # Timestamp
         else:
             print("Invalid Choice. Please enter 1 or 2.")
 
