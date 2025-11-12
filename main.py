@@ -3,7 +3,7 @@
 # Task:
 # Create a text-based (command line) program that takes any String input and converts it into Morse Code.
 import re
-
+import datetime
 
 MORSE_CODE_DICT = {
     'A': '.-', 'B': '-...', 'C': '-.-.', 'D': '-..',
@@ -21,7 +21,6 @@ MORSE_CODE_DICT = {
     '+': '.-.-.', '-': '-....-', '_': '..--.-', '"': '.-..-.',
     '$': '...-..-', '@': '.--.-.'
 }
-
 
 def char_to_morse(text):
     morse_code = ''
@@ -66,20 +65,21 @@ def main():
     repeat = True
     while repeat:
         choice = input("\nChoose an option:"
-                       "\n1. Text to Morse Code "
+                       "\n1. Text to Morse Code"
                        "\n2. Morse Code to Text"
                        "\nEnter choice (1/2): ")
 
         if choice == '1':
-            input_text = input("Enter a Sentence or a Word (separate words with 3 spaces): ")
-
+            input_text = input("Enter a Sentence or a Word: ")
             morse = char_to_morse(input_text)
-            print("Morse Code: ", morse)
+            stamp = datetime.datetime.now()
+            print(f"Converted > Morse: {morse}")
         elif choice == '2':
             input_morse = input("Enter Morse Code (separate letters with spaces): ")
-
             text = morse_to_char(input_morse)
+            text = text.lower().title()
             print("Text: ", text)
+            print(f"Converted > Text: {text} \U0001f913")  # +Smiley Emoji
         else:
             print("Invalid Choice. Please enter 1 or 2.")
 
